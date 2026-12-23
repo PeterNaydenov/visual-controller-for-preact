@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [x] Dependency update. Ask-for-promise - v.3.2.2;
 - [x] Typescript - v.7.1.2;
 - [x] No source changes were needed for Preact 11. The controller only calls `render(vnode, container)`, `hydrate(vnode, container)` and `h()`, and Preact 11 left them unchanged. Nothing in `src/` uses the APIs that changed: `render`'s third `replaceNode` argument, `Component.base`, `defaultProps`, automatic `px` style units, `forwardRef` or custom `on*` event names. The peer dependency stays `preact >=10.0.0`, and the same code runs on Preact 10 and 11.
+- [x] Removed the `@preact/preset-vite` dev dependency. Nothing in the repo uses JSX syntax (all components use `h()`), so the preset only brought the JSX transform and hot reload for the demo. It also pulled in `vite-prerender-plugin`, which pins an outdated `node-html-parser@^6` with vulnerable `css-select`, `css-what` and `domutils` versions. `npm audit` is now clean.
 - [x] The `dist/` bundles were rebuilt with Vite 8.4.5. The output is formatted differently, but the code does the same thing.
 - [x] Note for CommonJS and UMD consumers: Preact 11 ships only ES modules. The `.cjs` build still calls `require("preact")`, which needs a Node version that can `require()` ES modules (Node 20.19+ / 22.12+). The UMD build expects a global `window.preact`, and Preact 11 no longer provides one, so `<script>` tag users must put Preact on that global themselves or stay on Preact 10.
 
